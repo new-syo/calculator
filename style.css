@@ -336,60 +336,81 @@ h1 {
     gap: 1.5rem;
 }
 
+/* 두 열 래퍼는 레이아웃에서 제외하고 카드를 격자에 직접 배치 → 행 단위로 높이/수평 정렬 */
+.grid-col {
+    display: contents;
+}
+
+.card-drug,
+.card-weapon,
+.card-calc,
+.card-contract {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.card-calc .black-money-calculator,
+.card-contract .black-money-calculator {
+    flex: 1;
+    margin-top: 0;
+}
+
+/* 마약 카드: 옆 무기 카드 높이에 맞춰 항목을 고르게 분배 */
+.card-drug .item-row {
+    flex: 1;
+}
+
 @media (min-width: 768px) {
     .grid-container {
         grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto 1fr auto;
+        grid-template-rows: auto auto;
         align-items: stretch;
     }
 
-    .card-extra {
-        align-self: start;
-    }
+    .card-drug     { grid-column: 1; grid-row: 1; }
+    .card-weapon   { grid-column: 2; grid-row: 1; }
+    .card-calc     { grid-column: 1; grid-row: 2; }
+    .card-contract { grid-column: 2; grid-row: 2; }
+}
 
-    .card-calc {
-        display: flex;
-        flex-direction: column;
-    }
+/* 무기·탄약·폭발물: 한눈에 들어오도록 촘촘하게 */
+.card-weapon {
+    padding: 1.25rem 1.5rem;
+}
 
-    .card-calc .black-money-calculator:not([hidden]) {
-        flex: 1;
-    }
+.card-weapon h2 {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+}
 
-    .card-weapon {
-        display: flex;
-        flex-direction: column;
-    }
+.card-weapon .item-row {
+    margin-bottom: 0;
+    padding: 0.5rem 0;
+}
 
-    .card-weapon .item-row {
-        flex: 1;
-        margin-bottom: 0;
-        padding-bottom: 0;
-        padding-top: 1.25rem;
-    }
+.card-weapon .item-row:last-child {
+    padding-bottom: 0;
+}
 
-    .card-weapon .card-weapon-header+.item-row {
-        padding-top: 0;
-    }
+.card-weapon .item-name {
+    font-size: 1rem;
+}
 
-    .card-drug {
-        grid-column: 1;
-        grid-row: 1;
-    }
+.card-weapon .input-group {
+    border-radius: 10px;
+}
 
-    .card-calc {
-        grid-column: 1;
-        grid-row: 2;
-    }
+.card-weapon .input-group button {
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+}
 
-    .card-weapon {
-        grid-column: 2;
-        grid-row: 1 / span 2;
-    }
-
-    .card-extra {
-        grid-column: 1 / -1;
-    }
+.card-weapon .input-group input {
+    width: 52px;
+    height: 36px;
+    font-size: 1.05rem;
 }
 
 /* ===== 카드 ===== */
@@ -447,6 +468,20 @@ h1 {
 .item-price {
     font-size: 0.85rem;
     color: var(--text-muted);
+}
+
+.item-limit {
+    display: inline-block;
+    margin-left: 0.5rem;
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.exch-warn {
+    margin: -0.5rem 0 0;
+    color: var(--danger);
+    font-size: 0.88rem;
+    font-weight: 600;
 }
 
 .item-count {
@@ -508,7 +543,7 @@ h1 {
     outline: none;
 }
 
-/* ===== details / 가방 창고 ===== */
+/* ===== details ===== */
 details {
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
@@ -545,11 +580,6 @@ summary::after {
 
 details[open]>summary::after {
     transform: rotate(90deg);
-}
-
-.details-content {
-    padding: 1.75rem;
-    padding-top: 0;
 }
 
 /* ===== 정산 카드 ===== */
@@ -712,36 +742,6 @@ details[open]>summary::after {
     align-items: flex-end;
 }
 
-/* 환전 탭 */
-.exchange-tabs {
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 0.75rem;
-}
-
-.exchange-tab {
-    flex: 1;
-    padding: 0.65rem 0.5rem;
-    background: rgba(100, 116, 139, 0.15);
-    border: 1px solid var(--glass-border);
-    border-radius: 10px;
-    color: var(--text-muted);
-    font-size: 0.92rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.exchange-tab:hover {
-    color: var(--text-main);
-}
-
-.exchange-tab.active {
-    background: rgba(59, 130, 246, 0.2);
-    border-color: rgba(59, 130, 246, 0.55);
-    color: var(--text-main);
-}
-
 .exch-note {
     font-size: 0.95rem;
     margin-bottom: 0.75rem;
@@ -779,12 +779,6 @@ details[open]>summary::after {
 .exch-raw {
     font-size: 0.85rem;
     margin-top: 0.25rem;
-}
-
-.extra-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1rem;
 }
 
 /* ===== 폼 공통 ===== */
