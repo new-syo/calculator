@@ -111,9 +111,7 @@
 
         const ally = count($('rp-ally'));
         const enemy = count(enemyEl);
-        const rpCode = enemyBased
-            ? `${type} 신${ally} ${target.trim().charAt(0)}${enemy}`
-            : `${type}${ally}${enemy}`;
+        const rpCode = `${target.trim().charAt(0)}${type} ${ally}${enemy}`; // 예: 벤카게 44
 
         const a = count($('rp-around'));
         const b = count($('rp-bround'));
@@ -127,9 +125,9 @@
         $('rp-round-fee-display').textContent = `${formatMoney(roundFee)} (${headcount}명 기준)`;
         $('rp-total-display').textContent = formatMoney(total);
 
-        const imgText = images.length ? `첨부 ${images.length}장` : '';
+        const winner = a > b ? '크립스' : b > a ? target : ''; // 동점이면 빈칸
         $('rp-copy-text').value =
-            `상대 조직 : ${target}\n\nRP 종류 :  ${rpCode}\n\n금액 : ${formatMoney(total)}\n\n최종 스코어 및 승패여부 스크린샷 : ${imgText}`;
+            `RP 종류/인원 : ${rpCode}\n참여 조직 : ${target} , 크립스\n승리 조직 : ${winner}`;
     };
 
     // ---------------------------------------------------------
